@@ -1,0 +1,6 @@
+{"id":"s1-orders","op":"count","start":"s1","path":["supplies","used_in","ordered_in"]}
+{"id":"s2-orders","op":"count","start":"s2","path":["supplies","used_in","ordered_in"]}
+{"id":"s1-order-set","op":"select","start":"s1","path":["supplies","used_in","ordered_in"]}
+{"id":"o2-s1-dependency","op":"entails","atom":["depends_on","o2","s1"]}
+{"id":"o2-suppliers","op":"select","start":"o2","path":["depends_on"],"include_derived":true}
+{"id":"reverse-traversal","op":"exists","start":"o1","path":["^ordered_in","^used_in","^supplies"]}

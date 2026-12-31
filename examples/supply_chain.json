@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "entities": {"s1":"Supplier","s2":"Supplier","c1":"Component","c2":"Component","p1":"Product","p2":"Product","o1":"Order","o2":"Order"},
+    "predicates": {
+      "supplies":["Supplier","Component"],"used_in":["Component","Product"],"ordered_in":["Product","Order"],
+      "depends_on":["Order","Supplier"]
+    }
+  },
+  "facts": [
+    ["supplies","s1","c1"],["supplies","s2","c2"],
+    ["used_in","c1","p1"],["used_in","c1","p2"],["used_in","c2","p2"],
+    ["ordered_in","p1","o1"],["ordered_in","p2","o2"]
+  ],
+  "rules": [
+    {"head":["depends_on","?o","?s"],"body":[["supplies","?s","?c"],["used_in","?c","?p"],["ordered_in","?p","?o"]]}
+  ]
+}
