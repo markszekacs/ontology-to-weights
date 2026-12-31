@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying manuscript."
+title: "Ontology-to-Weights"
+type: software
+authors:
+  - family-names: Szekacs
+    given-names: Mark
+version: 0.1.0
+date-released: 2026-12-31
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Ontology-to-Weights: Factorized Knowledge Compilation for Compositional Reasoning in Language Models"
+  authors:
+    - family-names: Szekacs
+      given-names: Mark
+  year: 2026
