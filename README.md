@@ -24,6 +24,8 @@ flowchart LR
 Python 3.10+, no GPU, API key, account, model download or third-party dependency is needed for the symbolic engine.
 
 ```bash
+git clone https://github.com/markszekacs/ontology-to-weights.git
+cd ontology-to-weights
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 # Windows: .venv\Scripts\activate
@@ -116,7 +118,7 @@ server, not an authenticated or rate-limited public production service.
 The paper studies count-conditioned directions applied to a frozen model's pre-final-normalization state:
 
 ```math
-h' = h + \operatorname{RMS}(h)D_c
+h' = h + \mathrm{RMS}(h)D_c
 ```
 
 The optional NumPy implementation trains only the directions using full-vocabulary cross-entropy against supplied frozen RMSNorm and linear head parameters. It is not a new experiment on the paper's model. Counts outside the calibrated table are rejected; deterministic rendering is the correct default for exact numeric outputs.
@@ -158,24 +160,8 @@ python -m unittest discover -s tests -v
 
 The GitHub Actions workflow runs the test suite on Python 3.10–3.12 when pushed. The CI status is not claimed before the repository workflow runs.
 
-## Publishing this source release
-
-After reviewing the files and confirming the MIT license, a maintainer can
-publish to a new GitHub repository with the official GitHub CLI:
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial Ontology-to-Weights reference implementation"
-gh auth login
-gh repo create ontology-to-weights --public --source=. --remote=origin --push
-```
-
-The last command makes the tracked code publicly accessible under the selected
-GitHub account. Do not run it until the release contents have been reviewed.
-
 ## Citation
 
 Mark Szekacs, *Ontology-to-Weights: Factorized Knowledge Compilation for Compositional Reasoning in Language Models* (2026), research manuscript. See [CITATION.cff](CITATION.cff). DOI/arXiv ID pending.
 
-MIT license proposed for this code-only release; third-party models and datasets retain their own licenses.
+MIT license for this code-only release; third-party models and datasets retain their own licenses.
